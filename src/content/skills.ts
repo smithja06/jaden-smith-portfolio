@@ -56,6 +56,7 @@ export const skillGroups: SkillGroup[] = [
       { name: 'iOS development' },
       { name: 'Augmented reality' },
       { name: 'Shopify' },
+      { name: 'VS Code extensions' },
       { name: 'UI / UX design' },
       { name: 'Accessible web design' },
     ],

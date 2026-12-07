@@ -1,7 +1,7 @@
 import { TODO_USER_CONTENT, type Project } from '../types';
 
 /**
- * Embedded & Biomedical Engineering — inventory P09–P15.
+ * Embedded & Biomedical Engineering — inventory P09–P15, P31.
  * None of these are medical devices; never imply clinical validation.
  */
 export const embeddedBiomedicalProjects: Project[] = [
@@ -28,7 +28,7 @@ export const embeddedBiomedicalProjects: Project[] = [
       { value: '4', label: 'discrete frame states (0–3)', detail: true, subsystem: 'esp32-led-matrix-driver' },
     ],
     experience: ['med-t'],
-    related: ['esp32-led-matrix-driver', 'raspberry-pi-depth-benchmark', 'vision-matrix-simulator'],
+    related: ['med-t-integration-simulator', 'esp32-led-matrix-driver', 'raspberry-pi-depth-benchmark', 'vision-matrix-simulator'],
     art: 'medt',
     evidence: { repo: TODO_USER_CONTENT, report: TODO_USER_CONTENT, video: TODO_USER_CONTENT },
     media: [],
@@ -102,6 +102,100 @@ export const embeddedBiomedicalProjects: Project[] = [
       ],
     },
     todo: ['Repo / report / demo links', 'Bench photographs', '6×4 results when measured'],
+  },
+  {
+    id: 'med-t-integration-simulator',
+    listing: 'case-study',
+    coreTech: ['Python', 'OpenCV', 'Docker', 'FastAPI', 'React'],
+    inventory: 31,
+    title: 'MED-T System Integration Simulator',
+    summary:
+      'A simulator that runs the MED-T pipeline from camera to modelled motors, with Docker runs matched to the CPU and memory limits of Raspberry Pi boards.',
+    context: 'McMaster MED-T · engineering tool',
+    dates: 'Nov 2026 – present',
+    category: 'embedded-biomedical',
+    status: 'in-progress',
+    ownership: 'sole',
+    ownershipNote:
+      'I built the simulator, working with AI coding agents. The vision algorithms and ESP32 sketch it runs come from the MED-T team’s repository.',
+    tech: ['Python', 'OpenCV', 'FastAPI', 'React', 'TypeScript', 'C / C++', 'Edge density & dense inverse search', 'UART', 'Docker', 'NumPy', 'Data visualization & dashboards', 'System architecture'],
+    highlights: ['Runs the full camera-to-motor pipeline with no hardware attached', 'Unmodified ESP32 firmware running as a native process'],
+    metrics: [
+      { value: '24', label: 'image patches in the 6×4 grid' },
+      { value: '10', label: 'board presets for Docker runs', note: 'Pi Zero, Pi Zero 2 W, and every CM4 and CM5 memory size. Presets limit CPU and memory; they don’t reproduce processor speed.' },
+      { value: '1,791', label: 'backend tests passing', note: 'Version 0.10.0rc2 on Windows 11; 19 platform-specific tests skipped.' },
+      { value: '115,200', label: 'baud virtual UART', detail: true },
+    ],
+    experience: ['med-t'],
+    related: ['med-t-sensory-substitution', 'vision-matrix-simulator'],
+    evidence: { repo: 'https://github.com/smithja06/MED-T-system-integration-simulator' },
+    media: [
+      {
+        kind: 'image',
+        placement: 'hero',
+        src: '/media/projects/med-t-integration-simulator/integrated-pipeline.webp',
+        width: 1920,
+        height: 1080,
+        alt: 'The simulator’s integrated pipeline view: a textured square moves across a 6×4 grid, shown as source, edge, edge-density and optical-flow panels. Below, patches 9 and 13 are classified as active and the same two modelled motors are driven at 20%.',
+      },
+      {
+        kind: 'image',
+        placement: 'how',
+        src: '/media/projects/med-t-integration-simulator/constrained-run.webp',
+        width: 1263,
+        height: 485,
+        fit: 'contain',
+        alt: 'The Start a run panel with a Compute Module 4 1 GB board selected: a Docker container limited to 4 CPUs and 768 MiB, a synthetic scene at 30 frames per second and a 30-second measurement.',
+        caption: 'Setting up a constrained run. The limits copy a board’s cores and memory, not its processor speed.',
+      },
+    ],
+    caseStudy: {
+      built: [
+        'Built the real-time pipeline that connects vision, classification, serial packets, receiver and motor model.',
+        'Built a virtual UART with fault injection: delayed, dropped, corrupted and truncated packets.',
+        'Compiled the team’s ESP32 LED sketch, unmodified, to run on a computer as the receiver.',
+        'Built constrained Docker runs that test the workload against the CPU and memory budgets of different Raspberry Pi boards.',
+        'Built the React dashboard for live views, hardware configuration and frame-by-frame review of each run.',
+      ],
+      problem: [
+        'MED-T’s 6×4 actuator array isn’t built yet, but the vision, communication and control decisions behind it can’t wait for the hardware. The simulator lets the team run and test the whole chain on a laptop.',
+        'It runs the project’s own algorithms and firmware wherever possible, and labels everything else as modelled.',
+      ],
+      contributions: [
+        'Integrated edge density (Canny) and DIS optical flow from the MED-T repository, with tests that check the results against the original code.',
+        'Implemented the V1 packet link (COBS framing and CRC-8) over a virtual 115,200-baud UART.',
+        'Modelled the tactile output: vibration-motor response, driven directly or through a register-level dual-PCA9685 model.',
+        'Built the Docker launcher: it sets CPU and memory limits with swap disabled, monitors the container from outside, and records throttling, memory pressure and out-of-memory kills.',
+      ],
+      implementation: [
+        'The final compute board hasn’t been tested yet, so the simulator can run the workload intended for it inside a Docker container with that board’s limits. Presets cover the Pi Zero, Pi Zero 2 W, and every CM4 and CM5 memory size, from 1 CPU and 384 MiB up to 4 CPUs and 12 GiB.',
+        'Each run records timings, CPU and memory for every frame in its first 10 minutes. Runs can then be reviewed frame by frame, compared side by side or exported, which shows where a smaller memory or CPU budget starts to hurt.',
+      ],
+      team: ['The vision algorithms and the ESP32 LED sketch come from the MED-T team’s repository. I built the simulator around them, working with AI coding agents.'],
+      architecture: {
+        caption: 'The integrated pipeline. Real algorithms and packets; modelled motors.',
+        nodes: [
+          { id: 'in', label: 'Input', detail: 'A synthetic scene, a recording or a live webcam.' },
+          { id: 'vision', label: 'Vision', detail: 'Edge density and optical flow for each of 24 patches.' },
+          { id: 'class', label: 'Classification', detail: 'Example strategies map each patch to an output state.' },
+          { id: 'uart', label: 'Virtual UART', detail: 'V1 packets, with optional delay, loss and corruption.' },
+          { id: 'out', label: 'Tactile model', detail: 'A receiver applies each packet and drives the modelled motors.' },
+        ],
+      },
+      decisions: [
+        { title: 'Run the real firmware', body: 'The official LED sketch is hash-pinned and compiled against mock Arduino libraries, so the simulator tests the code the board runs rather than a rewrite of it.' },
+        { title: 'Verify the limits, don’t assume them', body: 'Every constrained run compares the requested limits with Docker’s configuration and the Linux kernel’s own readings. If they disagree, the run is never reported as valid for that board.' },
+        { title: 'Never blur modelled and measured', body: 'The interface labels motor behaviour as modelled, and container timings are never presented as Raspberry Pi performance.' },
+      ],
+      validation: ['Version 0.10.0rc2 passes its backend, frontend and browser test suites on Windows and on Apple Silicon macOS.'],
+      limitations: [
+        'Nothing has been run on a physical Raspberry Pi, ESP32, LED matrix or motor yet. Motor behaviour is modelled with illustrative parameters.',
+        'Docker runs reproduce a board’s CPU and memory limits, not its ARM processor speed, so their timings don’t predict Raspberry Pi performance.',
+        'It is an engineering test platform, not a medical device.',
+      ],
+      future: ['First bench tests with a physical Raspberry Pi and ESP32.'],
+    },
+    todo: ['Physical bench results when measured'],
   },
   {
     id: 'bmett-acl-rehabilitation',

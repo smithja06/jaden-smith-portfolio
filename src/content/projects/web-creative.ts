@@ -1,6 +1,6 @@
 import { TODO_USER_CONTENT, type Project } from '../types';
 
-/** Web, Mobile & Creative Technology — inventory P23–P28. */
+/** Web, Mobile & Creative Technology — inventory P23–P24, P27–P28. P25–P26 stay off the site until finished. */
 export const webCreativeProjects: Project[] = [
   {
     id: 'brthday-interactive-commerce',
@@ -97,49 +97,6 @@ export const webCreativeProjects: Project[] = [
       ],
     },
     todo: ['Performance and accessibility measurements', 'Repo link if public'],
-  },
-  {
-    id: 'workout-tracker',
-    listing: 'case-study',
-    inventory: 25,
-    title: 'Multi-Activity Workout Tracker',
-    summary:
-      'A workout app that logs strength, cardio and mobility in one place and recalls past sessions so you re-enter less.',
-    context: 'Personal product',
-    dates: TODO_USER_CONTENT,
-    category: 'web-creative',
-    status: 'mvp',
-    tech: [],
-    caseStudy: {
-      problem: [
-        'Most exercise apps focus narrowly on strength logging and make you type the same weights, reps and notes over and over.',
-      ],
-      implementation: [
-        'The MVP is complete. The wider plan covers strength, running, cycling, walking, swimming and mobility in one log, with custom exercises, history recall, progression charts, photos, offline-first storage and kg / lb conversion — not all of which are in the MVP.',
-      ],
-    },
-    todo: ['Confirm stack used (Swift/SwiftUI vs React Native/Expo)', 'MVP feature checklist vs planned', 'Repo, screens, testing'],
-  },
-  {
-    id: 'ar-gesture-sculpting',
-    listing: 'case-study',
-    inventory: 26,
-    title: 'AR Gesture-Controlled 3D Sculpting',
-    summary: 'Create and move 3D shapes with your hands, using MediaPipe hand tracking — an early working prototype.',
-    context: 'Personal experiment',
-    dates: TODO_USER_CONTENT,
-    category: 'web-creative',
-    status: 'prototype',
-    tech: ['Python', 'MediaPipe', 'OpenCV'],
-    highlights: ['Hand landmarks drive sphere and cube creation in 3D'],
-    evidence: { video: TODO_USER_CONTENT },
-    media: [],
-    caseStudy: {
-      implementation: ['MediaPipe and OpenCV track hand landmarks from the camera; gestures create spheres and cubes and move them through 3D space.'],
-      challenges: ['Estimating pinch depth and calibrating hand position reliably enough for gestures to feel dependable.'],
-      future: ['Voice commands, richer sculpting tools and STL export are planned.'],
-    },
-    todo: ['Screenshots / video', 'Gesture robustness notes'],
   },
   {
     id: 'ar-shopping-ios',

@@ -170,6 +170,7 @@ describe('case-study density', () => {
 
   it('keeps the maturity distinctions accurate', () => {
     expect(getProject('med-t-sensory-substitution')!.caseStudy?.limitations?.join(' ')).toMatch(/6×4.*not been built/);
+    expect(getProject('med-t-integration-simulator')!.caseStudy?.limitations?.join(' ')).toMatch(/Nothing has been run on a physical/);
     expect(getProject('custodyos')!.caseStudy?.limitations?.join(' ')).toMatch(/not a deployed/);
     expect(getProject('bmett-acl-rehabilitation')!.caseStudy?.validation?.join(' ')).toMatch(/No classifier accuracy or clinical-efficacy/);
     expect(getProject('brthday-interactive-commerce')!.caseStudy?.outcomes?.join(' ')).toMatch(/waiting for the owner’s approval/);
@@ -177,12 +178,14 @@ describe('case-study density', () => {
 });
 
 describe('featured', () => {
-  it('features four case studies on the hub, in order', () => {
+  it('features six case studies on the hub, in order', () => {
     expect(featuredRefs.map((r) => r.id)).toEqual([
       'med-t-sensory-substitution',
       'custodyos',
       'bmett-acl-rehabilitation',
       'brthday-interactive-commerce',
+      'med-t-integration-simulator',
+      'folio-universal-editor',
     ]);
     for (const r of featuredRefs) expect(getProject(r.id)?.listing).toBe('case-study');
     for (const c of featuredCards()) expect(c.tech).toHaveLength(3);
@@ -207,15 +210,18 @@ describe('featured', () => {
     expect(homepageCards().find((c) => c.key === 'custodyos')?.repo).toBe('https://github.com/smithja06/custody-os-mongodb-hackathon');
   });
 
-  it('shows MED-T, custodyOS and BMETT on the homepage', () => {
-    expect(homepageCards().map((c) => c.key)).toEqual(['med-t-sensory-substitution', 'custodyos', 'bmett-acl-rehabilitation']);
+  it('shows all six featured projects on the homepage', () => {
+    expect(homepageCards().map((c) => c.key)).toEqual(featuredRefs.map((r) => r.id));
     for (const c of homepageCards()) expect(c.badge.title.length).toBeGreaterThan(0);
   });
 
 
   it('summarizes three technical roles on the homepage', () => {
     expect(homepageExperienceIds).toEqual(['rbc', 'med-t', 'bmett']);
-    for (const id of homepageExperienceIds) expect(getExperience(id)?.group).toBe('technical');
+    for (const id of homepageExperienceIds) {
+      expect(getExperience(id)?.group).toBe('technical');
+      expect(getExperience(id)?.home?.length, id).toBeGreaterThanOrEqual(2);
+    }
   });
 
   it('core skills are 6–8 listed skills', () => {
@@ -308,9 +314,9 @@ describe('skills', () => {
     for (const n of coreSkills) expect(projectsUsing(n).length + experienceUsing(n).length, n).toBeGreaterThan(0);
   });
 
-  it('keeps all 82 skills: six technical categories plus spoken languages', () => {
+  it('keeps all 83 skills: six technical categories plus spoken languages', () => {
     expect(skillGroups).toHaveLength(6);
-    expect(allSkills).toHaveLength(82);
+    expect(allSkills).toHaveLength(83);
     expect(skillGroups.flatMap((g) => g.skills).map((s) => s.name)).not.toContain('English');
     expect(spokenLanguages.map((s) => s.name)).toEqual(['English', 'French']);
   });
@@ -406,7 +412,11 @@ describe('integrity', () => {
   it('keeps development stages honest', () => {
     expect(getProject('rbc-payment-routing-simulation')?.status).toBe('in-progress');
     expect(getProject('brthday-interactive-commerce')?.status).toBe('launch-pending');
-    expect(getProject('workout-tracker')?.status).toBe('mvp');
+    // Unfinished projects stay off the site; their old URLs go to the hub.
+    for (const id of ['workout-tracker', 'ar-gesture-sculpting']) {
+      expect(getProject(id)).toBeUndefined();
+      expect(workRedirect(id)).toBe('/lab/projects');
+    }
     expect(json).not.toMatch(/clinically proven|FDA|Health Canada approved/i);
   });
 });

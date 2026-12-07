@@ -19,6 +19,11 @@ export const experience: ExperienceEntry[] = [
     note: '12-month co-op · Technology & Operations',
     summary:
       'I own the simulation and validation tooling around a team-built payment-routing engine, work solo on agent-readiness and AI automation, and teach spec-driven development courses to engineers in the organization.',
+    home: [
+      'Built the simulation and tracing tools for a team-built payment-routing engine, now at ~99.9% rule-exit agreement with production results across 15,000+ payments.',
+      'Reverse-engineered and rebuilt a legacy rules application, with 379 of 399 features verified.',
+      'Created an AI agent-readiness framework and automated its audits across 100+ repositories.',
+    ],
     coreTech: ['Java', 'Spring Boot', 'Python', 'AI agents'],
     tech: ['Java', 'Spring Boot', 'Three.js', 'IBM MQ', 'Microsoft Entra ID', 'React', 'TypeScript', 'FastAPI', 'MongoDB Atlas', 'Python', 'Devin Cloud', 'Spec Kit', 'Google Analytics 4', 'REST APIs', 'AI agents'],
     metrics: [
@@ -143,10 +148,14 @@ export const experience: ExperienceEntry[] = [
       'Manage electronics inventory and restore hardware.',
       'Integrate and test across subteams.',
     ],
+    home: [
+      'Wrote the ESP32 firmware and OpenCV vision pipeline behind a fully working 4×4 bench prototype.',
+      'Lead the subteam building the next version, a 6×4 actuator array planned for early 2027.',
+    ],
     outcome: 'Fully working 4×4 bench prototype.',
     coreTech: ['ESP32', 'C / C++', 'OpenCV'],
     tech: ['ESP32', 'C / C++', 'Python', 'OpenCV', 'K-means clustering', 'UART', 'I²C', 'PCA9685', 'PWM & multiplexing'],
-    projects: ['med-t-sensory-substitution', 'esp32-led-matrix-driver'],
+    projects: ['med-t-sensory-substitution', 'med-t-integration-simulator', 'esp32-led-matrix-driver'],
     evidence: { repo: TODO_USER_CONTENT, report: TODO_USER_CONTENT },
   },
   {
@@ -165,6 +174,10 @@ export const experience: ExperienceEntry[] = [
       'Built the full web app: patient and clinician views, rehab plans, exercises, session history and analytics.',
       'Parsed magnetometer and IMU data and built trend dashboards against baseline ACL performance.',
       'Real-time BLE streaming worked, and the ML system was tested with live sensor input.',
+    ],
+    home: [
+      'Built the team’s ACL rehabilitation web app: patient and clinician views, rehab plans and analytics.',
+      'Turned IMU and magnetometer data into recovery trends measured against baseline performance.',
     ],
     outcome: 'Real-time BLE streaming working, with the ML system tested on live sensor input.',
     coreTech: ['React', 'TypeScript', 'BLE'],

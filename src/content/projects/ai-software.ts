@@ -350,4 +350,73 @@ export const aiSoftwareProjects: Project[] = [
     },
     todo: ['Models used, training data, accuracy', 'My exact contribution to the model', 'Do not publish the confusion-matrix counts until verified'],
   },
+  {
+    id: 'folio-universal-editor',
+    listing: 'case-study',
+    coreTech: ['TypeScript', 'React', 'VS Code extensions', 'Node.js'],
+    inventory: 32,
+    title: 'Folio — Universal Editor for VS Code',
+    summary:
+      'A published VS Code extension for editing Markdown as rich text, source or both side by side, with editors for Word documents and spreadsheets too.',
+    context: 'Personal product · VS Code Marketplace',
+    dates: 'Nov 2026',
+    category: 'ai-software',
+    status: 'complete',
+    ownership: 'sole',
+    ownershipNote: 'I designed and built the extension, working with AI coding agents.',
+    tech: ['TypeScript', 'React', 'VS Code extensions', 'Node.js', 'Vite', 'UI / UX design', 'Git & GitHub'],
+    highlights: ['Version 1.0.0 live on the VS Code Marketplace', 'Unchanged Markdown is kept byte for byte'],
+    metrics: [
+      { value: '1.0.0', label: 'released on the VS Code Marketplace' },
+      { value: '3', label: 'VS Code versions tested', note: '1.100.0, 1.147.0 and 1.148.0 on Windows 11.' },
+    ],
+    related: ['cobalt-lab-portfolio'],
+    evidence: {
+      repo: 'https://github.com/smithja06/universal-markdown-editor-extension',
+      other: [{ label: 'VS Code Marketplace', href: 'https://marketplace.visualstudio.com/items?itemName=smithja06.folio-universal-editor' }],
+    },
+    media: [
+      {
+        kind: 'image',
+        placement: 'hero',
+        src: '/media/projects/folio-universal-editor/markdown-split.webp',
+        width: 847,
+        height: 778,
+        alt: 'Folio in Split mode: a page of field notes with a heading, a callout and a checklist on the left, and the same document as Markdown source on the right.',
+      },
+    ],
+    caseStudy: {
+      built: [
+        'Built the visual, source and split Markdown editors, kept in sync inside VS Code.',
+        'Wrote the round-trip layer that rewrites only the block you edit.',
+        'Added Word, spreadsheet and plain-text editors and a PDF viewer.',
+        'Set up the tag-triggered release that tests, packages and publishes the extension.',
+      ],
+      problem: [
+        'Visual Markdown editors tend to reformat the whole file when you save, which fills a code review with changes nobody made. Folio gives you rich editing while leaving everything you didn’t touch exactly as it was.',
+      ],
+      contributions: [
+        'Visual editing on Tiptap / ProseMirror and source editing on CodeMirror, with separate cursors and undo histories in Split mode.',
+        'Support for tables, callouts, Mermaid diagrams, KaTeX math, footnotes, wiki links and PDF export.',
+        'Spreadsheet formulas through the IronCalc engine, compiled to WebAssembly.',
+        'Verified saving and recoverable drafts for Word and Excel files, tested with injected faults.',
+      ],
+      implementation: [
+        'Folio parses a Markdown file into blocks and remembers the exact source of each one. Edit a paragraph and only that paragraph is rewritten; the whitespace, code fences and line endings everywhere else stay as they were.',
+        'The visual and source editors send their changes to the same VS Code document, so both sides of Split mode show one file.',
+      ],
+      decisions: [
+        { title: 'VS Code owns the document', body: 'Every Markdown edit goes through VS Code’s own document, so Save, Undo and unsaved-change recovery work as usual.' },
+        { title: 'Opt in, file by file', body: 'VS Code’s built-in editors stay the default. You choose Folio when you want it.' },
+        { title: 'Private by default', body: 'No telemetry, and no network requests for your documents.' },
+      ],
+      validation: ['Tested with unit, browser and real VS Code suites, and checked on three VS Code versions on Windows 11. Generated workbooks were also checked in Excel.'],
+      limitations: [
+        'macOS, Linux and remote windows haven’t been qualified yet.',
+        'Word and Excel support covers a documented subset. Folio doesn’t replace either app.',
+      ],
+      future: ['Spell check and macOS support are next.'],
+    },
+    todo: ['Install count when meaningful'],
+  },
 ];

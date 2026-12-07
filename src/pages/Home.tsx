@@ -8,6 +8,8 @@ import { stationPath } from '../lab3d/config/stations';
 import { homepageSkills, skillGroups } from '../content/skills';
 import { awards, schools } from '../content/education';
 import { ContactSection } from '../components/sections/SiteSections';
+import { TechList } from '../components/content/Meta';
+import { noBreakHyphens } from '../lib/text';
 import { ProjectGridCard } from '../components/content/ProjectGridCard';
 import { SignalField } from '../components/SignalField';
 import { Reveal } from '../components/Reveal';
@@ -53,7 +55,7 @@ export default function Home() {
               return <><span>{first}</span><span className="hero2-name-last">{rest.join(' ')}</span></>;
             })()}
           </h1>
-          <p className="hero2-statement hero-in" style={{ animationDelay: '160ms' }}>{site.hero.statement}</p>
+          <p className="hero2-statement hero-in" style={{ animationDelay: '160ms' }}>{noBreakHyphens(site.hero.statement)}</p>
           <p className="hero2-desc hero-in" style={{ animationDelay: '220ms' }}>{site.hero.description}</p>
           <div className="hero2-actions hero-in" style={{ animationDelay: '280ms' }}>
             <Link to="/#projects" className="btn btn-primary">View projects <span aria-hidden="true">↓</span></Link>
@@ -97,7 +99,12 @@ export default function Home() {
                 </div>
                 <div className="home-role-main">
                   <h3 className="home-role-title">{e!.title}</h3>
-                  <p className="home-role-sum">{e!.summary}</p>
+                  {e!.home ? (
+                    <ul className="home-role-points">{e!.home.map((x) => <li key={x}>{x}</li>)}</ul>
+                  ) : (
+                    <p className="home-role-sum">{e!.summary}</p>
+                  )}
+                  <TechList tech={e!.coreTech} />
                   <Link to={`/experience/${e!.id}`} className="text-link">
                     Details <Arrow /><span className="sr-only">: {e!.title}{isProvided(e!.org) ? `, ${e!.org}` : ''}</span>
                   </Link>
@@ -111,7 +118,7 @@ export default function Home() {
         </Reveal>
       </HomeSection>
 
-      {/* Featured projects: three flagships, then one way into the archive. */}
+      {/* Featured projects: six flagships, then one way into the archive. */}
       <HomeSection id="projects" count={`${cards.length} selected`}>
         <Reveal className="sec-body">
           <ul className="pgc-grid">

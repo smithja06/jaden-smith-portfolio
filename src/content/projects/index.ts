@@ -103,6 +103,8 @@ export function retiredProjectTarget(p: Project): string | undefined {
 /** Old URLs that predate the current records. */
 const legacyRedirects: Record<string, string> = {
   'ai-developer-tooling': '/experience/rbc',
+  'workout-tracker': PROJECTS_HUB,
+  'ar-gesture-sculpting': PROJECTS_HUB,
 };
 
 /** Redirect target for /work/<slug> when it has no case study; undefined means 404. */

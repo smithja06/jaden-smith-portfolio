@@ -217,7 +217,7 @@ export function ContactSection(_props: SectionProps) {
             {socials.map((s) => (
               <li key={s.label}>
                 <span className="mono muted">{s.label}</span>
-                <a href={s.href as string} target="_blank" rel="noreferrer">{(s.href as string).replace(/^https?:\/\/(www\.)?/, '')} ↗</a>
+                <a href={s.href as string} target="_blank" rel="noreferrer">{(s.href as string).replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')} ↗</a>
               </li>
             ))}
           </ul>

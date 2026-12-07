@@ -18,7 +18,7 @@ npm run preview    # serve the production build locally
 
 | Path | What |
 | --- | --- |
-| `/` | Hero, About, Featured projects (3 flagships), Experience (3 roles), Lab preview, Contact. Everything else lives on the Lab pages |
+| `/` | Hero, About, Featured projects (6 flagships), Experience (3 roles), Lab preview, Contact. Everything else lives on the Lab pages |
 | `/work/:id` | Case-study template. Only filled-in sections render (problem, what I built, team, architecture, decisions, validation, limitations, media…) |
 | `/experience/:id` | Full page for a role, e.g. `/experience/rbc` with its seven initiatives |
 | `/work`, `/projects` | Redirect to the searchable archive at `/lab/projects#archive` (`?q=esp32&category=embedded-biomedical`) |
@@ -56,8 +56,8 @@ All personal facts live in `src/content/`. Components never hard-code them, and 
 
 | File | Holds |
 | --- | --- |
-| `projects/*.ts` | All 30 projects, one file per category (`ai-software`, `embedded-biomedical`, `web-creative`, `experiments`). `projects/index.ts` has labels, search and lookups |
-| `featured.ts` | The six flagships for the Projects page, in order (references, not copies). `onHomepage: true` picks the three on the homepage; `homepageExperienceIds` picks the three roles |
+| `projects/*.ts` | All project records, one file per category (`ai-software`, `embedded-biomedical`, `web-creative`, `experiments`). `projects/index.ts` has labels, search and lookups |
+| `featured.ts` | The six flagships for the Projects page, in order (references, not copies). `onHomepage: true` shows one on the homepage (currently all six); `homepageExperienceIds` picks the three roles |
 | `experience.ts` | Every role, team and competition, grouped technical / leadership / other |
 | `education.ts` | Schools, awards (received vs. candidate vs. certification), coursework by discipline |
 | `skills.ts` | Skill groups, plus `coreSkills` (the 8–12 shown first). Names are canonical: projects list them in `tech`, and the Skills explorer derives "where it was used" from that (`relations.ts`) |
@@ -66,7 +66,7 @@ All personal facts live in `src/content/`. Components never hard-code them, and 
 
 Any field set to `TODO_USER_CONTENT` is **hidden** in the UI, never rendered. Search for `TODO_USER_CONTENT` to see what's still missing. Each record's `todo` list (never rendered) notes what details are outstanding.
 
-**Add a project:** append a record to the right `projects/<category>.ts` file with a new `id` and the next `inventory` number. It appears in the archive, search, filters, Skills explorer and at `/work/<id>`. Every name in `tech` must exist in `skills.ts` (a test checks this). To feature it, add `{ kind: 'project', id }` to `featured.ts` (keep it to six); add `onHomepage: true` to show it on the homepage (keep it to three).
+**Add a project:** append a record to the right `projects/<category>.ts` file with a new `id` and the next `inventory` number. It appears in the archive, search, filters, Skills explorer and at `/work/<id>`. Every name in `tech` must exist in `skills.ts` (a test checks this). To feature it, add `{ id }` to `featured.ts` (keep it to six); add `onHomepage: true` to show it on the homepage.
 
 **Add links:** fill the `evidence` slots (`repo`, `demo`, `video`, `report`, or `other: [{ label, href }]`). External links must start with `https://`; internal pages start with `/`. Slots left as `TODO_USER_CONTENT` stay hidden.
 

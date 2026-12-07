@@ -68,7 +68,7 @@
   max-width: var(--content-max);
   padding: 12px;
   border-radius: 18px;
-  background: rgba(8, 20, 43, 0.97);
+  background: rgb(8, 20, 43);
   border: 1px solid var(--glass-border);
   box-shadow: var(--shadow-soft);
 }
@@ -80,6 +80,7 @@
 .mobile-menu a:not(.btn):hover, .mobile-menu a.is-active { background: rgba(165, 202, 255, 0.07); }
 .mobile-menu a.is-active { color: var(--blue-soft); }
 .mobile-menu .btn { width: 100%; }
+.mobile-menu .btn + .btn { margin-top: 8px; }
 
 /* Five section links + name + CTA need room; switch to the menu below this width. */
 @media (max-width: 1180px) {

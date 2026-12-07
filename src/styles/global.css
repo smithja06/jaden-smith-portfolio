@@ -95,7 +95,7 @@ main { display: block; outline: none; }
   color: var(--text-muted);
 }
 .eyebrow .dot {
-  width: 6px; height: 6px; border-radius: 50%;
+  flex: none; width: 6px; height: 6px; border-radius: 50%;
   background: var(--blue-electric);
   box-shadow: 0 0 10px 1px rgba(50, 126, 255, 0.6);
 }

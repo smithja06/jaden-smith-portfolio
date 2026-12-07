@@ -172,7 +172,7 @@ export interface Project {
   /** Stable URL id: /work/<id>. Never rename once published. */
   id: string;
   listing: ProjectListing;
-  /** Number in the master inventory (P01–P30). */
+  /** Number in the master inventory (P01–P32). */
   inventory: number;
   title: string;
   /** One sentence, shown on every card. */
@@ -253,6 +253,8 @@ export interface ExperienceEntry {
   tech?: string[];
   /** Representative subset of `tech` for the Experience hub (defaults to none). */
   coreTech?: string[];
+  /** Two or three results-first lines for the homepage; replaces `summary` there. */
+  home?: string[];
   /** One verified outcome shown on the hub when the role has no headline metrics. */
   outcome?: string;
   metrics?: Metric[];

@@ -745,6 +745,9 @@ button.text-link { background: none; border: 0; padding: 0; font: inherit; curso
 .home-role-main { display: grid; gap: 10px; max-width: 64ch; }
 .home-role-title { font-size: clamp(1.2rem, 1.6vw, 1.45rem); letter-spacing: -0.02em; }
 .home-role-sum { color: var(--text-secondary); line-height: 1.6; }
+.home-role-points { list-style: none; display: grid; gap: 8px; color: var(--text-secondary); line-height: 1.55; }
+.home-role-points li { position: relative; padding-left: 18px; }
+.home-role-points li::before { content: ''; position: absolute; left: 0; top: 0.65em; width: 5px; height: 5px; border-radius: 50%; background: var(--blue-soft); }
 .home-role-main .text-link { justify-self: start; font-size: 15px; }
 @media (min-width: 860px) { .home-role { grid-template-columns: 260px 1fr; } }
 
@@ -776,6 +779,7 @@ button.text-link { background: none; border: 0; padding: 0; font: inherit; curso
 
 /* Contact: round portrait beside the invitation */
 .sec-contact-intro { display: flex; align-items: center; gap: 16px; }
+.sec-contact-intro picture { flex: none; }
 .sec-contact-avatar {
   display: block; flex: none; width: 56px; height: 56px; border-radius: 50%;
   object-fit: cover; object-position: 50% 30%;

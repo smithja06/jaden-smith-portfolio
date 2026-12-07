@@ -17,7 +17,9 @@ export const featuredRefs: FeaturedRef[] = [
   { id: 'med-t-sensory-substitution', onHomepage: true },
   { id: 'custodyos', onHomepage: true },
   { id: 'bmett-acl-rehabilitation', onHomepage: true },
-  { id: 'brthday-interactive-commerce' },
+  { id: 'brthday-interactive-commerce', onHomepage: true },
+  { id: 'med-t-integration-simulator', onHomepage: true },
+  { id: 'folio-universal-editor', onHomepage: true },
 ];
 
 /** Card-ready shape for the homepage grid and the hub's Featured collection. */
